@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { ScrollProgress } from "@/components/site/scroll-progress"
+import { CommandMenuButton } from "@/components/site/command-menu"
 
 const nav = [
   { label: "Work", id: "work" },
@@ -81,6 +82,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <CommandMenuButton />
           <a
             href="#contact"
             className="hidden rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-85 md:inline-flex"

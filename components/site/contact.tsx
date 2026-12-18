@@ -72,8 +72,8 @@ export function Contact() {
   return (
     <section id="contact" className="dark relative overflow-hidden border-t border-border bg-card text-foreground">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="aurora aurora-a -top-32 -left-24 h-[28rem] w-[28rem] bg-[var(--grad-1)] !opacity-25" />
-        <div className="aurora aurora-c -right-32 bottom-0 h-[30rem] w-[30rem] bg-[var(--grad-3)] !opacity-25" />
+        <div className="aurora aurora-a -top-32 -left-24 h-[28rem] w-[28rem] bg-[var(--grad-1)] !opacity-[0.14]" />
+        <div className="aurora aurora-c -right-32 bottom-0 h-[30rem] w-[30rem] bg-[var(--grad-3)] !opacity-[0.14]" />
       </div>
       <div className="relative mx-auto max-w-6xl px-6 py-20 md:py-28">
         <div className="grid gap-10 lg:grid-cols-12">

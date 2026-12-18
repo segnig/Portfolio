@@ -133,24 +133,35 @@ export function Work() {
       </div>
 
       <div className="mt-24">
-        <p className="eyebrow mb-4">More projects · data &amp; machine learning</p>
-        <ul className="border-t border-border">
-          {more.map((p) => {
+        <p className="eyebrow mb-5">More projects · data &amp; machine learning</p>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {more.map((p, i) => {
             const study = toCaseStudy(p)
             return (
-              <li key={p.id} className="group border-b border-border transition-colors hover:bg-card/80">
-                <div className="grid gap-2 px-2 py-6 md:grid-cols-12 md:items-baseline md:gap-6 md:px-4">
-                  <p className="eyebrow md:col-span-1">{p.date}</p>
-                  <div className="md:col-span-8">
-                    <h3 className="font-serif text-2xl leading-snug transition-colors group-hover:text-primary">{study.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
-                    <p className="mt-3 font-mono text-xs text-muted-foreground">{p.tech.slice(0, 5).join("  ·  ")}</p>
+              <li key={p.id}>
+                <Reveal delay={(i % 2) * 80} className="h-full">
+                  <div className="spotlight group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-transform duration-300 hover:-translate-y-1 md:p-7">
+                    <div className="flex items-center justify-between">
+                      <span className="eyebrow">{p.date}</span>
+                      <span className="font-serif text-3xl leading-none font-light text-muted-foreground/40 transition-colors group-hover:text-primary">
+                        {String(i + 4).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-serif text-2xl leading-snug">{study.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
+                    <ul className="mt-5 flex flex-wrap gap-1.5">
+                      {p.tech.slice(0, 5).map((t) => (
+                        <li key={t} className="rounded-full bg-muted px-2.5 py-1 text-xs">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto flex gap-5 pt-6">
+                      <CaseStudyDialog study={study} triggerLabel="Details" />
+                      {study.repoUrl && <ExtLink href={study.repoUrl}>Code</ExtLink>}
+                    </div>
                   </div>
-                  <div className="mt-2 flex gap-5 md:col-span-3 md:mt-0 md:justify-end">
-                    <CaseStudyDialog study={study} triggerLabel="Details" />
-                    {study.repoUrl && <ExtLink href={study.repoUrl}>Code</ExtLink>}
-                  </div>
-                </div>
+                </Reveal>
               </li>
             )
           })}

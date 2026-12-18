@@ -38,14 +38,15 @@ export function TerminalCard({ lines, className = "" }: { lines: Line[]; classNa
         <span className="h-2 w-2 rounded-full bg-[#ff5f56]" />
         <span className="h-2 w-2 rounded-full bg-[#ffbd2e]" />
         <span className="h-2 w-2 rounded-full bg-[#27c93f]" />
-        <span className="ml-2 text-[10px] text-white/40">zsh — api</span>
+        <span className="ml-2 text-[10px] text-white/60">zsh — api</span>
       </div>
-      <div className="space-y-1 px-4 py-3" aria-label={full.join("\n")}>
+      <div className="space-y-1 px-4 py-3">
+        <p className="sr-only">{full.join(". ")}</p>
         {lines.map((l, i) => (
           <p
             key={i}
             aria-hidden
-            className={`min-h-[1.4em] whitespace-pre ${l.tone === "ok" ? "text-emerald-400" : l.tone === "muted" ? "text-white/45" : ""} ${
+            className={`min-h-[1.4em] whitespace-pre ${l.tone === "ok" ? "text-emerald-400" : l.tone === "muted" ? "text-white/60" : ""} ${
               i === activeLine ? "caret" : ""
             }`}
           >

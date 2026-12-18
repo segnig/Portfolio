@@ -58,7 +58,7 @@ export async function Recognition() {
       <div className="mt-20">
         <p className="eyebrow mb-6">Competitive programming · updated daily</p>
         <div className="grid gap-6 md:grid-cols-2">
-          <Reveal className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:p-8">
+          <Reveal className="spotlight rounded-2xl border border-border bg-card p-6 transition-transform duration-300 hover:-translate-y-1 md:p-8">
             <div className="flex items-baseline justify-between">
               <h3 className="font-serif text-3xl">LeetCode</h3>
               <a href={`https://leetcode.com/u/${LEETCODE_HANDLE}/`} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-1 font-mono text-xs text-muted-foreground">
@@ -87,7 +87,7 @@ export async function Recognition() {
             </div>
           </Reveal>
 
-          <Reveal className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:p-8" delay={100}>
+          <Reveal className="spotlight rounded-2xl border border-border bg-card p-6 transition-transform duration-300 hover:-translate-y-1 md:p-8" delay={100}>
             <div className="flex items-baseline justify-between">
               <h3 className="font-serif text-3xl">Codeforces</h3>
               <a href={`https://codeforces.com/profile/${CODEFORCES_HANDLE}`} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-1 font-mono text-xs text-muted-foreground">
@@ -138,7 +138,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col">
       <dt className="order-2 mt-1 text-xs text-muted-foreground">{label}</dt>
-      <dd className="order-1 font-serif text-3xl md:text-4xl">{value}</dd>
+      <dd className="order-1 font-serif text-2xl tabular-nums lg:text-3xl">{value}</dd>
     </div>
   )
 }

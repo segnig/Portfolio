@@ -8,6 +8,8 @@ import { Writing } from "@/components/site/writing"
 import { About } from "@/components/site/about"
 import { Contact } from "@/components/site/contact"
 import { SiteFooter } from "@/components/site/site-footer"
+import { CommandMenu } from "@/components/site/command-menu"
+import { Spotlight } from "@/components/site/spotlight"
 
 export default function Home() {
   return (
@@ -30,6 +32,8 @@ export default function Home() {
         <Contact />
       </main>
       <SiteFooter />
+      <CommandMenu />
+      <Spotlight />
     </>
   )
 }

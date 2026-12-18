@@ -63,7 +63,7 @@ export function About() {
         <p className="eyebrow mb-3">How I work</p>
         <ol className="grid gap-3 md:grid-cols-3">
           {principles.map((p, i) => (
-            <li key={p.title} className="group rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:p-7">
+            <li key={p.title} className="spotlight group rounded-2xl border border-border bg-card p-6 transition-transform duration-300 hover:-translate-y-1 md:p-7">
               <span className="bg-gradient-brand inline-flex h-8 w-8 items-center justify-center rounded-full font-mono text-xs text-white">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-4 font-serif text-2xl">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>

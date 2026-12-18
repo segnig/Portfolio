@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react"
 import { writing } from "@/data/writing"
 import { Section } from "@/components/site/section"
+import { Reveal } from "@/components/site/reveal"
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
@@ -19,27 +20,32 @@ export function Writing() {
         </>
       }
     >
-      <ul className="border-t border-border">
-        {posts.map((post) => (
-          <li key={post.id} className="border-b border-border">
-            <a
-              href={post.contentUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group grid gap-2 py-7 md:grid-cols-12 md:items-baseline md:gap-6"
-            >
-              <p className="eyebrow md:col-span-2">{formatDate(post.date)}</p>
-              <div className="md:col-span-10">
-                <h3 className="font-serif text-xl leading-snug text-balance transition-colors group-hover:text-primary md:text-2xl">
-                  {post.title}
-                </h3>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
-                <p className="mt-3 inline-flex items-center gap-1 text-xs text-muted-foreground">
-                  {post.platform} · {post.readTime}
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+      <ul className="grid gap-4 md:grid-cols-3">
+        {posts.map((post, i) => (
+          <li key={post.id}>
+            <Reveal delay={i * 80} className="h-full">
+              <a
+                href={post.contentUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="spotlight group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 transition-transform duration-300 hover:-translate-y-1"
+              >
+                <span aria-hidden className="bg-gradient-brand absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium">{post.platform}</span>
+                  <span className="eyebrow">{formatDate(post.date)}</span>
+                </div>
+                <h3 className="mt-5 font-serif text-xl leading-snug text-balance">{post.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
+                <p className="mt-auto flex items-center justify-between pt-6 text-xs text-muted-foreground">
+                  {post.readTime}
+                  <span className="inline-flex items-center gap-1 font-medium text-foreground">
+                    Read
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
                 </p>
-              </div>
-            </a>
+              </a>
+            </Reveal>
           </li>
         ))}
       </ul>

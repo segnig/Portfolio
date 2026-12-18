@@ -95,7 +95,6 @@ export async function Hero() {
                   href="https://nalack.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open nalack.com"
                   className="block overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)]"
                 >
                   <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
@@ -108,7 +107,7 @@ export async function Hero() {
                   </div>
                   <Image
                     src="/projects/nalack.webp"
-                    alt="The nalack.com storefront"
+                    alt="nalack.com storefront, open the live site"
                     width={1600}
                     height={1000}
                     sizes="(min-width: 1024px) 460px, 90vw"
@@ -119,7 +118,7 @@ export async function Hero() {
               </Tilt>
 
               <TerminalCard
-                className="float-slow absolute -bottom-2 -left-4 w-[78%] sm:-left-10"
+                className="float-slow absolute -bottom-2 left-0 w-[86%] sm:-left-10 sm:w-[78%]"
                 lines={[
                   { prompt: true, text: "whoami" },
                   { text: "segni — backend & data engineer", tone: "muted" },
@@ -130,7 +129,7 @@ export async function Hero() {
                 ]}
               />
 
-              <div className="float-slower ring-gradient absolute -top-5 -right-2 flex items-center gap-2.5 rounded-2xl px-4 py-3 shadow-xl sm:-right-6">
+              <div className="float-slower ring-gradient absolute -top-5 right-0 flex items-center gap-2.5 rounded-2xl px-4 py-3 shadow-xl sm:-right-6">
                 <span className="bg-gradient-brand flex h-8 w-8 items-center justify-center rounded-full text-white">
                   <Trophy className="h-4 w-4" />
                 </span>
@@ -161,7 +160,7 @@ export async function Hero() {
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="group flex flex-col rounded-2xl border border-border bg-card/70 p-5 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-lg md:p-6">
+    <div className="spotlight group flex flex-col rounded-2xl border border-border bg-card/70 p-5 backdrop-blur transition-transform duration-300 hover:-translate-y-1 md:p-6">
       <dt className="order-2 mt-1 text-sm text-muted-foreground">{label}</dt>
       <dd className="order-1 font-serif text-3xl md:text-4xl">
         <span className="group-hover:text-gradient">{children}</span>
