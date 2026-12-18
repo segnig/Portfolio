@@ -1,36 +1,33 @@
-import { Navigation } from "@/components/navigation"
-import { HeroSection } from "@/components/hero-section"
-import { AboutSection } from "@/components/about-section"
-import { SkillsSection } from "@/components/skills-section"
-import { ProjectsSection } from "@/components/projects-section"
-import { ExperienceSection } from "@/components/experience-section"
-import { BlogSection } from "@/components/blog-section"
-import { ContactSection } from "@/components/contact-section"
-import { Footer } from "@/components/footer"
-import { ScrollToTop } from "@/components/scroll-to-top"
-import { CertificateAchievementSection } from "@/components/certificate-achievement-section"
-import { CompetitiveProgrammingSection } from "@/components/competitive-programming-section"
+import { SiteHeader } from "@/components/site/site-header"
+import { Hero } from "@/components/site/hero"
+import { Work } from "@/components/site/work"
+import { Experience } from "@/components/site/experience"
+import { Recognition } from "@/components/site/recognition"
+import { Writing } from "@/components/site/writing"
+import { About } from "@/components/site/about"
+import { Contact } from "@/components/site/contact"
+import { SiteFooter } from "@/components/site/site-footer"
 
-export default function Portfolio() {
+export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
-
-      {/* Main Content */}
+    <>
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-background"
+      >
+        Skip to content
+      </a>
+      <SiteHeader />
       <main>
-        <HeroSection />
-        <AboutSection />
-        <CertificateAchievementSection />
-        <SkillsSection />
-        <CompetitiveProgrammingSection />
-        <ProjectsSection />
-        <ExperienceSection />
-        <BlogSection />        
-        <ContactSection />
+        <Hero />
+        <Work />
+        <Experience />
+        <Recognition />
+        <Writing />
+        <About />
+        <Contact />
       </main>
-
-      <Footer />
-      <ScrollToTop />
-    </div>
+      <SiteFooter />
+    </>
   )
 }

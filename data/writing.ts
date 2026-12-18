@@ -1,0 +1,41 @@
+// Articles and posts, newest first.
+
+export const writing = [
+  {
+    id: 3,
+    title: "From Bootcamp Best to A2SVian of the Year: A Journey of Resilience and Results",
+    excerpt: "Honored as First Best A2SVian of the Year (2025) at ASTU — leading ShopAlly's backend team and earning triple recognition for excellence, problem-solving, and commitment.",
+    contentUrl: "https://www.linkedin.com/posts/validresults_a2sv-softwareengineering-backenddevelopment-activity-7411377741888962560-0VLz",
+    date: "2026-01-20",
+    tags: ["A2SV", "Leadership", "Backend Development", "Competitive Programming"],
+    author: "Segni Girma",
+    image: "/certificates/a2sv-best-a2svian-of-the-year-2025.webp",
+    readTime: "3 min read",
+    featured: true,
+    platform: "LinkedIn",
+  },
+  {
+    id: 1,
+    title: "Introduction: From Manual Pain to AI-Powered Gain",
+    excerpt: "How we built a Retrieval-Augmented Generation (RAG) chatbot for CrediTrust’s FinTech complaint system",
+    contentUrl: "https://medium.com/@segnigirma11/introduction-from-manual-pain-to-ai-powered-gain-6b2feedde25f",
+    date: "2025-07-10",
+    tags: ["AI", "RAG", "FinTech", "Complaint Analysis"],
+    author: "Segni Girma",
+    image: "/blogs/credit-trust-camplaint-assistant.webp",
+    readTime: "5 min read",
+    platform: "Medium",
+  },
+  {
+    id: 2,
+    title: "Optimizing Car Insurance Marketing with Data-Driven Risk Insights: A South African Case Study",
+    excerpt: "How predictive analytics can shape smarter marketing and pricing strategies in the South African car insurance industry.",
+    contentUrl: "https://medium.com/@segnigirma11/optimizing-car-insurance-marketing-with-data-driven-risk-insights-a-south-african-case-study-2649876d9a3a",
+    date: "2025-06-18",
+    readTime: "4 min read",
+    tags: ["Data Science", "Insurance", "Risk Analysis", "Marketing"],
+    author: "Segni Girma",
+    image: "/blogs/Optimizing-Car-Insurance-Marketing-with-Data-Driven-Risk-Insights.webp",
+    platform: "Medium",
+  },
+]

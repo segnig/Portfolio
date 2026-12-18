@@ -107,26 +107,26 @@ export function ProjectPreview({
   // Loading / Skeleton state
   if (status.loading) {
     return (
-      <div className={`relative flex items-center justify-center bg-muted/30 animate-pulse rounded-md ${className}`}>
+      <div className={`relative flex items-center justify-center rounded-xl border border-border bg-muted ${className}`}>
         <div className="flex flex-col items-center gap-2">
-          <Loader2 className="h-6 w-6 animate-spin text-primary" />
-          <span className="text-xs text-muted-foreground">Checking live preview...</span>
+          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+          <span className="eyebrow">Loading live preview</span>
         </div>
       </div>
     )
   }
 
   return (
-    <div className={`group/preview relative flex flex-col overflow-hidden bg-muted/20 border border-muted-foreground/10 rounded-md transition-all duration-300 ${className}`}>
+    <div className={`group/preview relative flex flex-col overflow-hidden rounded-xl border border-border bg-card ${className}`}>
       {/* Mock Browser Header Bar (Adds a highly premium tech feel) */}
       {status.isPublic && (
-        <div className="flex items-center justify-between px-3 py-2 bg-muted/40 border-b border-muted-foreground/10 text-xs">
+        <div className="flex items-center justify-between border-b border-border px-4 py-2.5 text-xs">
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
-            <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
-            <span className="w-2 h-2 rounded-full bg-[#27c93f]" />
+            <span className="w-2 h-2 rounded-full bg-border" />
+            <span className="w-2 h-2 rounded-full bg-border" />
+            <span className="w-2 h-2 rounded-full bg-border" />
           </div>
-          <div className="flex items-center gap-1 px-3 py-0.5 bg-background/50 rounded border border-muted-foreground/5 text-[10px] text-muted-foreground max-w-[200px] truncate select-none">
+          <div className="flex max-w-[240px] items-center gap-1 truncate font-mono text-[11px] text-muted-foreground select-none">
             <Globe className="h-3 w-3 text-muted-foreground/75" />
             <span className="truncate">{getDisplayUrl()}</span>
           </div>
@@ -137,7 +137,7 @@ export function ProjectPreview({
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-0.5"
             >
-              <span className="text-[9px] font-medium hidden sm:inline">Visit</span>
+              <span className="hidden text-[11px] sm:inline">Visit</span>
               <ArrowUpRight className="h-3 w-3" />
             </a>
           </div>
@@ -152,7 +152,7 @@ export function ProjectPreview({
             <div className="w-full h-full relative">
               {!iframeLoaded && (
                 <div className="absolute inset-0 flex items-center justify-center bg-background/80 z-10">
-                  <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                  <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
                 </div>
               )}
               <iframe
@@ -166,10 +166,11 @@ export function ProjectPreview({
           ) : (
             // Render Screenshot of URL
             <div className="relative w-full h-full">
+              {/* eslint-disable-next-line @next/next/no-img-element -- external screenshot with runtime fallback */}
               <img
                 src={status.screenshotUrl || fallbackImage}
                 alt={`Live preview of ${title}`}
-                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/preview:scale-105"
+                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/preview:scale-[1.02]"
                 onError={(e) => {
                   // Fallback if screenshot fails
                   const target = e.target as HTMLImageElement
@@ -177,18 +178,19 @@ export function ProjectPreview({
                 }}
               />
               {/* Overlay Badge for Live Preview */}
-              <div className="absolute bottom-2 right-2 bg-emerald-500/90 text-emerald-950 font-bold text-[9px] uppercase tracking-wider px-2 py-0.5 rounded shadow backdrop-blur-sm flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-100 animate-ping" />
+              <div className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-background/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-foreground shadow-sm backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                 <span>Live Preview</span>
               </div>
             </div>
           )
         ) : (
           // Fallback static image if not public
+          // eslint-disable-next-line @next/next/no-img-element -- shares styling with the screenshot above
           <img
             src={fallbackImage}
             alt={title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover/preview:scale-105"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover/preview:scale-[1.02]"
           />
         )}
       </div>
