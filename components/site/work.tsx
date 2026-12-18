@@ -73,7 +73,7 @@ export function Work() {
                       </>
                     )}
                   </p>
-                  <h3 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{study.title}</h3>
+                  <h3 className="mt-4 font-serif text-4xl leading-tight">{study.title}</h3>
                   <p className="mt-4 leading-relaxed text-muted-foreground text-pretty">{p.description}</p>
                   {study.roles.length > 0 && (
                     <p className="mt-4 text-sm">

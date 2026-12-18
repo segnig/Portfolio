@@ -1,20 +1,23 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google"
+import { Fraunces, Geist, Geist_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Analytics } from "@vercel/analytics/next"
 import { siteUrl } from "@/lib/site"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" })
-const instrumentSerif = Instrument_Serif({
+// Fraunces for headings; Geist for text; Geist Mono for small labels.
+// Two static weights instead of the full variable font: roughly half the download.
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["300", "400"],
   style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-instrument-serif",
+  variable: "--font-fraunces",
 })
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], display: "swap", variable: "--font-jetbrains-mono" })
+const geist = Geist({ subsets: ["latin"], display: "swap", variable: "--font-geist" })
+// Labels only: not preloaded, so the headline and body fonts get the bandwidth first.
+const geistMono = Geist_Mono({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-geist-mono" })
 
 const title = "Segni Girma - Software Engineer & Data Scientist"
 const description =
@@ -26,7 +29,6 @@ const personJsonLd = {
   name: "Segni Girma",
   jobTitle: "Software Engineer & Data Scientist",
   url: siteUrl,
-  image: `${siteUrl}/segni-girma.webp`,
   address: { "@type": "PostalAddress", addressLocality: "Adama", addressCountry: "ET" },
   sameAs: [
     "https://github.com/segnig",
@@ -46,20 +48,13 @@ export const metadata: Metadata = {
     title,
     description,
     siteName: "Segni Girma",
-    images: [{ url: "/segni-girma.webp", width: 800, height: 1275, alt: "Segni Girma" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title,
     description,
-    images: ["/segni-girma.webp"],
   },
   description,
-  icons: {
-    icon: "/my-logo.png",
-    shortcut: "/my-logo.png",
-    apple: "/my-logo.png",
-  },
   verification: {
     google: "oBav_ZZ3Onu8MdGp2ICJFxUwpIYCDUztPJDvAPBUKmg",
   },
@@ -72,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${fraunces.variable} ${geistMono.variable}`}>
       <head>
         {/* Apply the saved or system theme before first paint to avoid a flash of the wrong theme */}
         <script
@@ -88,7 +83,7 @@ export default function RootLayout({
         />
         <ThemeProvider>
           {children}
-          <Analytics />
+          {process.env.VERCEL && <Analytics />}
         </ThemeProvider>
       </body>
     </html>

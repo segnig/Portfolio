@@ -38,8 +38,8 @@ export async function Hero() {
             <span>Adama, Ethiopia</span>
           </p>
 
-          <h1 className="mt-8 max-w-5xl font-serif text-[3.25rem] leading-[0.98] tracking-tight text-balance sm:text-7xl md:text-8xl">
-            I build production backends and <em className="text-primary">data-driven</em> products.
+          <h1 className="mt-8 max-w-5xl font-serif text-[2.75rem] leading-[1.02] font-light tracking-tight text-balance sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+            I build production backends and <em className="whitespace-nowrap text-primary">data-driven</em> products.
           </h1>
 
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl text-pretty">
@@ -82,7 +82,7 @@ export async function Hero() {
               }`}
             >
               <dt className="order-2 mt-1 text-sm text-muted-foreground">{fact.label}</dt>
-              <dd className="order-1 font-serif text-3xl md:text-4xl">{fact.value}</dd>
+              <dd className="order-1 font-serif text-2xl sm:text-3xl md:text-4xl">{fact.value}</dd>
             </div>
           ))}
         </dl>

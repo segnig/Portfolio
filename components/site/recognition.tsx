@@ -37,7 +37,7 @@ export async function Recognition() {
             <Reveal className="grid gap-2 py-6 md:grid-cols-12 md:items-baseline md:gap-6">
               <p className="eyebrow md:col-span-3">{a.date}</p>
               <div className="md:col-span-7">
-                <h3 className="font-serif text-2xl leading-snug">{a.title}</h3>
+                <h3 className="font-serif text-xl leading-snug md:text-2xl">{a.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {a.issuer} — {a.description}
                 </p>

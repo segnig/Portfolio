@@ -26,7 +26,7 @@ export function Section({ id, index, label, title, intro, children, className = 
           </div>
           <div className="lg:col-span-9">
             <Reveal>
-              <h2 className="font-serif text-4xl leading-[1.05] tracking-tight text-balance md:text-6xl">{title}</h2>
+              <h2 className="font-serif text-4xl leading-[1.08] font-light tracking-tight text-balance md:text-5xl">{title}</h2>
               {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty">{intro}</p>}
             </Reveal>
             <div className="mt-12 md:mt-16">{children}</div>

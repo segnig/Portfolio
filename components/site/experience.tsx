@@ -28,7 +28,7 @@ export function Experience() {
             <Reveal className="grid gap-3 py-8 md:grid-cols-12 md:gap-6">
               <p className="eyebrow md:col-span-3 md:pt-2">{e.period}</p>
               <div className="md:col-span-9">
-                <h3 className="font-serif text-3xl leading-tight">{e.title.replace(/ — .*$/, "")}</h3>
+                <h3 className="font-serif text-2xl leading-tight md:text-3xl">{e.title.replace(/ — .*$/, "")}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {e.company} <span aria-hidden>·</span> {e.type}
                 </p>

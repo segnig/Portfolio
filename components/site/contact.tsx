@@ -82,7 +82,7 @@ export function Contact() {
           </div>
 
           <div className="lg:col-span-9">
-            <h2 className="font-serif text-5xl leading-[1] tracking-tight text-balance md:text-7xl">
+            <h2 className="font-serif text-4xl leading-[1.05] font-light tracking-tight text-balance md:text-6xl">
               Have a role or a project in mind? <em className="text-primary">Let&apos;s talk.</em>
             </h2>
 
