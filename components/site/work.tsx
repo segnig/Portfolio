@@ -4,6 +4,26 @@ import { projects } from "@/data/projects"
 import { Section } from "@/components/site/section"
 import { Reveal } from "@/components/site/reveal"
 import { CaseStudyDialog, type CaseStudy } from "@/components/site/case-study-dialog"
+import { Tilt } from "@/components/site/tilt"
+
+// A color stage per featured project (Nalack violet, Staygent orange, ShopAlly amber).
+const THEMES = [
+  {
+    stage: "from-violet-300/70 via-fuchsia-200/60 to-rose-100/50 dark:from-violet-900/60 dark:via-fuchsia-900/30 dark:to-rose-950/20",
+    chip: "bg-violet-100 text-violet-900 dark:bg-violet-950/70 dark:text-violet-200",
+    dot: "bg-violet-500",
+  },
+  {
+    stage: "from-orange-300/70 via-amber-200/60 to-rose-100/50 dark:from-orange-900/60 dark:via-amber-900/30 dark:to-rose-950/20",
+    chip: "bg-orange-100 text-orange-900 dark:bg-orange-950/70 dark:text-orange-200",
+    dot: "bg-orange-500",
+  },
+  {
+    stage: "from-amber-200/80 via-yellow-100/60 to-lime-100/50 dark:from-amber-900/50 dark:via-yellow-900/25 dark:to-lime-950/20",
+    chip: "bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200",
+    dot: "bg-amber-500",
+  },
+]
 
 const FEATURED_COUNT = 3
 
@@ -46,7 +66,7 @@ export function Work() {
       label="Selected work"
       title={
         <>
-          Systems in production, <em className="text-muted-foreground">not just on GitHub.</em>
+          Systems in production, <em className="text-gradient">not just on GitHub.</em>
         </>
       }
       intro="Platforms I've built end to end, from schema and APIs to deployment, followed by data and ML projects."
@@ -55,15 +75,27 @@ export function Work() {
         {featured.map((p, i) => {
           const study = toCaseStudy(p)
           const tagline = p.title.split(" - ")[1]
+          const theme = THEMES[i % THEMES.length]
           return (
             <Reveal key={p.id}>
               <article className="grid items-center gap-8 md:grid-cols-12 md:gap-10">
                 <div className={`md:col-span-7 ${i % 2 === 1 ? "md:order-2" : ""}`}>
-                  <Cover study={study} />
+                  <div className={`relative overflow-hidden rounded-3xl bg-gradient-to-br p-5 sm:p-8 md:p-10 ${theme.stage}`}>
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute -right-3 -bottom-10 font-serif text-[9rem] leading-none font-light text-white/50 select-none md:text-[12rem] dark:text-white/[0.06]"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <Tilt className="relative rounded-xl">
+                      <Cover study={study} />
+                    </Tilt>
+                  </div>
                 </div>
                 <div className={`md:col-span-5 ${i % 2 === 1 ? "md:order-1" : ""}`}>
-                  <p className="eyebrow">
-                    <span className="text-primary">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="eyebrow flex flex-wrap items-center">
+                    <span className={`mr-2 inline-block h-2 w-2 rounded-full ${theme.dot}`} />
+                    <span className="text-foreground">{String(i + 1).padStart(2, "0")}</span>
                     <span className="mx-2">·</span>
                     {p.date}
                     {tagline && (
@@ -73,7 +105,7 @@ export function Work() {
                       </>
                     )}
                   </p>
-                  <h3 className="mt-4 font-serif text-4xl leading-tight">{study.title}</h3>
+                  <h3 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{study.title}</h3>
                   <p className="mt-4 leading-relaxed text-muted-foreground text-pretty">{p.description}</p>
                   {study.roles.length > 0 && (
                     <p className="mt-4 text-sm">
@@ -81,7 +113,13 @@ export function Work() {
                       {study.roles.map((r) => r.role).join(" & ")}
                     </p>
                   )}
-                  <p className="mt-4 font-mono text-xs leading-relaxed text-muted-foreground">{p.tech.slice(0, 6).join("  ·  ")}</p>
+                  <ul className="mt-5 flex flex-wrap gap-1.5">
+                    {p.tech.slice(0, 6).map((t) => (
+                      <li key={t} className={`rounded-full px-2.5 py-1 text-xs font-medium ${theme.chip}`}>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
                   <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                     <CaseStudyDialog study={study} />
                     {study.liveUrl && <ExtLink href={study.liveUrl}>{hostOf(study.liveUrl)}</ExtLink>}
@@ -100,8 +138,8 @@ export function Work() {
           {more.map((p) => {
             const study = toCaseStudy(p)
             return (
-              <li key={p.id} className="group border-b border-border">
-                <div className="grid gap-2 py-6 md:grid-cols-12 md:items-baseline md:gap-6">
+              <li key={p.id} className="group border-b border-border transition-colors hover:bg-card/80">
+                <div className="grid gap-2 px-2 py-6 md:grid-cols-12 md:items-baseline md:gap-6 md:px-4">
                   <p className="eyebrow md:col-span-1">{p.date}</p>
                   <div className="md:col-span-8">
                     <h3 className="font-serif text-2xl leading-snug transition-colors group-hover:text-primary">{study.title}</h3>
@@ -134,7 +172,7 @@ function ExtLink({ href, children }: { href: string; children: React.ReactNode }
 /** Screenshot in a quiet browser frame, or a typographic cover when there is no usable screenshot. */
 function Cover({ study }: { study: CaseStudy }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_0_rgba(0,0,0,0.03),0_24px_48px_-24px_rgba(0,0,0,0.25)]">
+    <div className="overflow-hidden rounded-xl border border-black/5 bg-card shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)] dark:border-white/10">
       <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
         <span className="h-2 w-2 rounded-full bg-border" />
         <span className="h-2 w-2 rounded-full bg-border" />
@@ -151,11 +189,11 @@ function Cover({ study }: { study: CaseStudy }) {
           className="aspect-[16/10] w-full object-cover object-top"
         />
       ) : (
-        <div className="relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-muted p-5 sm:p-8 md:p-10">
+        <div className="relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-card p-5 sm:p-8 md:p-10">
           <div aria-hidden className="dot-grid absolute inset-0 opacity-70" />
           <p className="eyebrow relative hidden sm:block">{study.roles.map((r) => r.role).join(" · ")}</p>
           <div className="relative mt-auto">
-            <p className="font-serif text-4xl leading-none sm:text-5xl md:text-7xl">{study.title}</p>
+            <p className="text-gradient pb-2 font-serif text-4xl leading-tight italic sm:text-5xl md:text-7xl">{study.title}</p>
             <p className="mt-3 max-w-md font-mono text-[11px] leading-relaxed text-muted-foreground sm:mt-4 sm:text-xs">{study.tech.slice(0, 8).join(" · ")}</p>
           </div>
         </div>

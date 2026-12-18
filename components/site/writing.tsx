@@ -15,7 +15,7 @@ export function Writing() {
       label="Writing"
       title={
         <>
-          Notes on building, <em className="text-muted-foreground">in public.</em>
+          Notes on building, <em className="text-gradient">in public.</em>
         </>
       }
     >

@@ -28,6 +28,9 @@
   --input: #d9d4c8;
   --ring: #c2410c;
   --radius: 0.75rem;
+  --grad-1: #ea580c;
+  --grad-2: #db2777;
+  --grad-3: #7c3aed;
 }
 
 .dark {
@@ -50,6 +53,9 @@
   --border: #2c2a26;
   --input: #3a3732;
   --ring: #f0783c;
+  --grad-1: #fb923c;
+  --grad-2: #f472b6;
+  --grad-3: #a78bfa;
 }
 
 @theme inline {
@@ -169,4 +175,84 @@
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ---------- Expressive layer: color, glow and motion ---------- */
+@layer components {
+  /* Orange → pink → violet text, used on the italic accent words */
+  .text-gradient {
+    background-image: linear-gradient(100deg, var(--grad-1), var(--grad-2) 55%, var(--grad-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.06em; /* keep italic overhang from clipping */
+  }
+
+  .bg-gradient-brand {
+    background-image: linear-gradient(100deg, var(--grad-1), var(--grad-2) 55%, var(--grad-3));
+  }
+
+  /* Soft colored blobs behind the hero */
+  .aurora {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    opacity: 0.55;
+    will-change: transform;
+  }
+  .dark .aurora {
+    opacity: 0.35;
+  }
+  /* On phones the glow sits behind the text, so keep it faint */
+  @media (max-width: 1023px) {
+    .aurora { opacity: 0.25; }
+    .dark .aurora { opacity: 0.2; }
+  }
+
+  /* Gradient-bordered pill / card */
+  .ring-gradient {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(120deg, var(--grad-1), var(--grad-2), var(--grad-3)) border-box;
+  }
+
+  /* Marquee track: content is duplicated once and shifted by half its width */
+  .marquee {
+    display: flex;
+    width: max-content;
+  }
+
+  /* Light sweep across a card on hover */
+  .shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aurora-a { animation: drift-a 18s ease-in-out infinite alternate; }
+  .aurora-b { animation: drift-b 22s ease-in-out infinite alternate; }
+  .aurora-c { animation: drift-c 26s ease-in-out infinite alternate; }
+  .marquee { animation: marquee 38s linear infinite; }
+  .marquee-wrap:hover .marquee { animation-play-state: paused; }
+  .float-slow { animation: float 7s ease-in-out infinite; }
+  .float-slower { animation: float 9s ease-in-out -3s infinite; }
+  .shine:hover::after { transform: translateX(120%); transition: transform 900ms ease; }
+  .caret::after { content: "▍"; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+
+  @keyframes drift-a { to { transform: translate(60px, 40px) scale(1.15); } }
+  @keyframes drift-b { to { transform: translate(-70px, 30px) scale(0.9); } }
+  @keyframes drift-c { to { transform: translate(40px, -50px) scale(1.1); } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes blink { 50% { opacity: 0; } }
 }

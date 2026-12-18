@@ -18,15 +18,18 @@ export function Experience() {
       label="Experience"
       title={
         <>
-          Where I&apos;ve <em className="text-muted-foreground">built and led.</em>
+          Where I&apos;ve <em className="text-gradient">built and led.</em>
         </>
       }
     >
       <ol className="border-t border-border">
         {work.map((e) => (
-          <li key={e.id} className="border-b border-border">
+          <li key={e.id} className="group border-b border-border">
             <Reveal className="grid gap-3 py-8 md:grid-cols-12 md:gap-6">
-              <p className="eyebrow md:col-span-3 md:pt-2">{e.period}</p>
+              <p className="eyebrow flex items-center gap-2 md:col-span-3 md:pt-2">
+                <span className="bg-gradient-brand h-2 w-2 rounded-full transition-transform group-hover:scale-150" />
+                {e.period}
+              </p>
               <div className="md:col-span-9">
                 <h3 className="font-serif text-2xl leading-tight md:text-3xl">{e.title.replace(/ — .*$/, "")}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">

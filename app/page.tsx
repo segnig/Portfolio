@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/site/site-header"
 import { Hero } from "@/components/site/hero"
+import { Marquee } from "@/components/site/marquee"
 import { Work } from "@/components/site/work"
 import { Experience } from "@/components/site/experience"
 import { Recognition } from "@/components/site/recognition"
@@ -20,6 +21,7 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
+        <Marquee />
         <Work />
         <Experience />
         <Recognition />

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { ScrollProgress } from "@/components/site/scroll-progress"
 
 const nav = [
   { label: "Work", id: "work" },
@@ -54,7 +55,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a href="#top" className="group flex items-baseline gap-2" onClick={() => setOpen(false)}>
           <span className="font-serif text-2xl leading-none">Segni Girma</span>
-          <span className="hidden h-1.5 w-1.5 rounded-full bg-primary transition-transform group-hover:scale-150 sm:inline-block" />
+          <span className="bg-gradient-brand hidden h-2 w-2 rounded-full transition-transform group-hover:scale-150 sm:inline-block" />
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
@@ -67,7 +68,14 @@ export function SiteHeader() {
                 active === item.id ? "text-foreground" : "text-muted-foreground"
               }`}
             >
-              {item.label}
+              <span className="relative">
+                {item.label}
+                <span
+                  className={`bg-gradient-brand absolute -bottom-1.5 left-0 h-[2px] rounded-full transition-all duration-300 ${
+                    active === item.id ? "w-full" : "w-0"
+                  }`}
+                />
+              </span>
             </a>
           ))}
         </nav>
@@ -93,6 +101,7 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+      <ScrollProgress />
 
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-border md:hidden">

@@ -22,7 +22,7 @@ export function About() {
       label="About"
       title={
         <>
-          Engineer by training, <em className="text-muted-foreground">problem-solver by habit.</em>
+          Engineer by training, <em className="text-gradient">problem-solver by habit.</em>
         </>
       }
     >
@@ -61,11 +61,11 @@ export function About() {
 
       <div className="mt-16">
         <p className="eyebrow mb-3">How I work</p>
-        <ol className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
+        <ol className="grid gap-3 md:grid-cols-3">
           {principles.map((p, i) => (
-            <li key={p.title} className="bg-background p-6 md:p-7">
-              <span className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-3 font-serif text-2xl">{p.title}</h3>
+            <li key={p.title} className="group rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:p-7">
+              <span className="bg-gradient-brand inline-flex h-8 w-8 items-center justify-center rounded-full font-mono text-xs text-white">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-4 font-serif text-2xl">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
             </li>
           ))}

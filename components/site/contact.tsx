@@ -70,8 +70,12 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="dark border-t border-border bg-card text-foreground">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+    <section id="contact" className="dark relative overflow-hidden border-t border-border bg-card text-foreground">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="aurora aurora-a -top-32 -left-24 h-[28rem] w-[28rem] bg-[var(--grad-1)] !opacity-25" />
+        <div className="aurora aurora-c -right-32 bottom-0 h-[30rem] w-[30rem] bg-[var(--grad-3)] !opacity-25" />
+      </div>
+      <div className="relative mx-auto max-w-6xl px-6 py-20 md:py-28">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <p className="eyebrow">
@@ -83,7 +87,7 @@ export function Contact() {
 
           <div className="lg:col-span-9">
             <h2 className="font-serif text-4xl leading-[1.05] font-light tracking-tight text-balance md:text-6xl">
-              Have a role or a project in mind? <em className="text-primary">Let&apos;s talk.</em>
+              Have a role or a project in mind? <em className="text-gradient">Let&apos;s talk.</em>
             </h2>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -121,7 +125,7 @@ export function Contact() {
                   <button
                     type="submit"
                     disabled={status.kind === "sending"}
-                    className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+                    className="bg-gradient-brand inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-900/30 transition-transform hover:-translate-y-0.5 disabled:opacity-60"
                   >
                     {status.kind === "sending" ? "Sending…" : "Send message"}
                     {status.kind !== "sending" && <span aria-hidden>→</span>}

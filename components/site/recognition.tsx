@@ -26,18 +26,18 @@ export async function Recognition() {
       label="Recognition"
       title={
         <>
-          Awards, contests <em className="text-muted-foreground">&amp; credentials.</em>
+          Awards, contests <em className="text-gradient">&amp; credentials.</em>
         </>
       }
     >
       {/* Awards */}
       <ol className="border-t border-border">
         {achievements.map((a) => (
-          <li key={a.id} className="border-b border-border">
-            <Reveal className="grid gap-2 py-6 md:grid-cols-12 md:items-baseline md:gap-6">
+          <li key={a.id} className="group border-b border-border transition-colors hover:bg-card/80">
+            <Reveal className="grid gap-2 px-2 py-6 md:grid-cols-12 md:items-baseline md:gap-6 md:px-4">
               <p className="eyebrow md:col-span-3">{a.date}</p>
               <div className="md:col-span-7">
-                <h3 className="font-serif text-xl leading-snug md:text-2xl">{a.title}</h3>
+                <h3 className="font-serif text-xl leading-snug transition-colors group-hover:text-primary md:text-2xl">{a.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {a.issuer} — {a.description}
                 </p>
@@ -58,7 +58,7 @@ export async function Recognition() {
       <div className="mt-20">
         <p className="eyebrow mb-6">Competitive programming · updated daily</p>
         <div className="grid gap-6 md:grid-cols-2">
-          <Reveal className="rounded-2xl border border-border bg-card p-6 md:p-8">
+          <Reveal className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:p-8">
             <div className="flex items-baseline justify-between">
               <h3 className="font-serif text-3xl">LeetCode</h3>
               <a href={`https://leetcode.com/u/${LEETCODE_HANDLE}/`} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-1 font-mono text-xs text-muted-foreground">
@@ -87,7 +87,7 @@ export async function Recognition() {
             </div>
           </Reveal>
 
-          <Reveal className="rounded-2xl border border-border bg-card p-6 md:p-8" delay={100}>
+          <Reveal className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:p-8" delay={100}>
             <div className="flex items-baseline justify-between">
               <h3 className="font-serif text-3xl">Codeforces</h3>
               <a href={`https://codeforces.com/profile/${CODEFORCES_HANDLE}`} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-1 font-mono text-xs text-muted-foreground">
