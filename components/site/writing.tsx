@@ -14,6 +14,7 @@ export function Writing() {
       id="writing"
       index="04"
       label="Writing"
+      tone="tint"
       title={
         <>
           Notes on building, <em className="text-gradient">in public.</em>
@@ -49,14 +50,16 @@ export function Writing() {
           </li>
         ))}
       </ul>
-      <a
-        href="https://medium.com/@segnigirma11"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="link-underline mt-8 inline-flex items-center gap-1 text-sm font-medium"
-      >
-        All articles on Medium <ArrowUpRight className="h-3.5 w-3.5" />
-      </a>
+      <p className="mt-10 text-center">
+        <a
+          href="https://medium.com/@segnigirma11"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium transition-colors hover:border-foreground/30"
+        >
+          All articles on Medium <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
+      </p>
     </Section>
   )
 }

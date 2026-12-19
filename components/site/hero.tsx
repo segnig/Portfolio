@@ -7,7 +7,6 @@ import { Reveal } from "@/components/site/reveal"
 import { WordRotator } from "@/components/site/word-rotator"
 import { CountUp } from "@/components/site/count-up"
 import { TerminalCard } from "@/components/site/terminal-card"
-import { Tilt } from "@/components/site/tilt"
 
 // Drop your résumé at public/cv.pdf and a "Download CV" link appears automatically.
 const CV_PATH = "/cv.pdf"
@@ -27,8 +26,8 @@ export async function Hero() {
       </div>
 
       <div className="relative mx-auto max-w-6xl px-6 pt-12 pb-16 md:pt-20 md:pb-24">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-7">
+        <div className="grid items-center gap-20 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="text-center lg:col-span-7 lg:text-left">
             <a
               href="#work"
               className="ring-gradient group inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium shadow-sm"
@@ -52,7 +51,7 @@ export async function Hero() {
               that ship.
             </h1>
 
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
+            <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty lg:mx-0">
               Backend engineer behind the{" "}
               <a href="https://nalack.com/" target="_blank" rel="noopener noreferrer" className="link-underline font-medium text-foreground">
                 nalack.com
@@ -64,7 +63,7 @@ export async function Hero() {
               , backend team lead for the ShopAlly AI shopping assistant, and a competitive programmer who likes hard problems.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <a
                 href="#work"
                 className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-foreground px-6 py-3.5 text-sm font-medium text-background shadow-lg shadow-black/10 transition-transform hover:-translate-y-0.5"
@@ -87,35 +86,18 @@ export async function Hero() {
             </div>
           </Reveal>
 
-          {/* Visual: live project screenshot, terminal and award chip */}
+          {/* Visual: portrait, terminal and award chip */}
           <Reveal className="relative lg:col-span-5" delay={150}>
-            <div className="relative mx-auto max-w-md pb-24 lg:max-w-none">
-              <Tilt className="rounded-2xl">
-                <a
-                  href="https://nalack.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)]"
-                >
-                  <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
-                    <span className="h-2 w-2 rounded-full bg-border" />
-                    <span className="h-2 w-2 rounded-full bg-border" />
-                    <span className="h-2 w-2 rounded-full bg-border" />
-                    <span className="ml-3 flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> nalack.com · live
-                    </span>
-                  </div>
-                  <Image
-                    src="/projects/nalack.webp"
-                    alt="nalack.com storefront, open the live site"
-                    width={1600}
-                    height={1000}
-                    sizes="(min-width: 1024px) 460px, 90vw"
-                    priority
-                    className="aspect-[16/10] w-full object-cover object-top"
-                  />
-                </a>
-              </Tilt>
+            <div className="relative mx-auto max-w-md pb-14 lg:max-w-none">
+              <Image
+                src="/segni-girma-cutout.webp"
+                alt="Portrait of Segni Girma"
+                width={524}
+                height={896}
+                sizes="(min-width: 1024px) 460px, 90vw"
+                priority
+                className="aspect-[4/5] w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
+              />
 
               <TerminalCard
                 className="float-slow absolute -bottom-2 left-0 w-[86%] sm:-left-10 sm:w-[78%]"
@@ -129,7 +111,7 @@ export async function Hero() {
                 ]}
               />
 
-              <div className="float-slower ring-gradient absolute -top-5 right-0 flex items-center gap-2.5 rounded-2xl px-4 py-3 shadow-xl sm:-right-6">
+              <div className="float-slower ring-gradient absolute -top-12 right-0 xl:-top-5 flex items-center gap-2.5 rounded-2xl px-4 py-3 shadow-xl sm:-right-6">
                 <span className="bg-gradient-brand flex h-8 w-8 items-center justify-center rounded-full text-white">
                   <Trophy className="h-4 w-4" />
                 </span>
@@ -160,7 +142,7 @@ export async function Hero() {
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="spotlight group flex flex-col rounded-2xl border border-border bg-card/70 p-5 backdrop-blur transition-transform duration-300 hover:-translate-y-1 md:p-6">
+    <div className="spotlight group flex flex-col items-center rounded-2xl border border-border bg-card/70 p-5 text-center backdrop-blur transition-transform duration-300 hover:-translate-y-1 md:p-6">
       <dt className="order-2 mt-1 text-sm text-muted-foreground">{label}</dt>
       <dd className="order-1 font-serif text-3xl md:text-4xl">
         <span className="group-hover:text-gradient">{children}</span>

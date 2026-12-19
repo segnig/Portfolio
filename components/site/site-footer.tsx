@@ -15,18 +15,15 @@ export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-border">
       <div className="mx-auto max-w-6xl px-6 pt-16 pb-8">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
-          <div className="col-span-2 md:col-span-6">
-            <p className="max-w-md font-serif text-2xl leading-snug text-balance">
-              Backend systems, data products and the occasional <em className="text-gradient">hard problem.</em>
-            </p>
-            <a href={`mailto:${EMAIL}`} className="link-underline mt-5 inline-block text-sm font-medium">
-              {EMAIL}
-            </a>
-          </div>
-          <nav aria-label="Footer" className="md:col-span-3 md:col-start-8">
-            <p className="eyebrow mb-4">Navigate</p>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+        <div className="flex flex-col items-center text-center">
+          <p className="max-w-lg font-serif text-2xl leading-snug text-balance md:text-3xl">
+            Backend systems, data products and the occasional <em className="text-gradient">hard problem.</em>
+          </p>
+          <a href={`mailto:${EMAIL}`} className="link-underline mt-5 inline-block text-sm font-medium">
+            {EMAIL}
+          </a>
+          <nav aria-label="Footer" className="mt-8">
+            <ul className="flex flex-wrap justify-center gap-x-7 gap-y-3 text-sm">
               {nav.map((n) => (
                 <li key={n.href}>
                   <a href={n.href} className="text-muted-foreground transition-colors hover:text-foreground">
@@ -36,20 +33,19 @@ export function SiteFooter() {
               ))}
             </ul>
           </nav>
-          <div className="md:col-span-2">
-            <p className="eyebrow mb-4">Local time</p>
-            <p className="font-serif text-3xl">
+          <p className="mt-8 text-sm text-muted-foreground">
+            <span className="font-medium text-foreground">
               <LocalTime />
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">Adama · EAT (UTC+3)</p>
-          </div>
+            </span>{" "}
+            in Adama · EAT (UTC+3)
+          </p>
         </div>
       </div>
 
       {/* Oversized wordmark */}
       <p
         aria-hidden
-        className="text-gradient pointer-events-none mx-auto max-w-6xl px-6 pb-[0.12em] font-serif text-[14.5vw] leading-[0.9] font-light tracking-tight whitespace-nowrap opacity-90 select-none lg:text-[11.5rem]"
+        className="text-gradient pointer-events-none mx-auto max-w-6xl px-6 pb-[0.12em] text-center font-serif text-[14.5vw] leading-[0.9] font-light tracking-tight whitespace-nowrap opacity-90 select-none lg:text-[11.5rem]"
       >
         Segni Girma
       </p>

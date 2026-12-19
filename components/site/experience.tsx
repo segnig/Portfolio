@@ -1,7 +1,7 @@
 import { ArrowUpRight, BrainCircuit, Cloud, Code2, Database } from "lucide-react"
 import { experiences } from "@/data/experience"
 import { toolkit } from "@/data/skills"
-import { Section } from "@/components/site/section"
+import { Section, SubSection } from "@/components/site/section"
 import { Reveal } from "@/components/site/reveal"
 
 const AREA_ICONS: Record<string, React.ReactNode> = {
@@ -23,6 +23,7 @@ export function Experience() {
       id="experience"
       index="02"
       label="Experience"
+      tone="tint"
       title={
         <>
           Where I&apos;ve <em className="text-gradient">built and led.</em>
@@ -30,7 +31,7 @@ export function Experience() {
       }
     >
       {/* Timeline: a gradient rail with a node per role */}
-      <ol className="relative space-y-6 pl-8 md:pl-10">
+      <ol className="relative mx-auto max-w-4xl space-y-6 pl-8 md:pl-10">
         <span aria-hidden className="bg-gradient-brand absolute top-2 bottom-2 left-[7px] w-[2px] rounded-full opacity-60 md:left-[9px]" />
         {work.map((e) => {
           const current = e.period.includes("Present")
@@ -80,9 +81,8 @@ export function Experience() {
         })}
       </ol>
 
-      <div className="mt-20">
-        <p className="eyebrow mb-5">Community &amp; leadership</p>
-        <ul className="grid gap-3 md:grid-cols-3">
+      <SubSection title="Community &amp; leadership">
+        <ul className="grid gap-4 md:grid-cols-3">
           {community.map((e) => {
             const url = "profileUrl" in e && e.profileUrl ? e.profileUrl : undefined
             const body = (
@@ -109,11 +109,10 @@ export function Experience() {
             )
           })}
         </ul>
-      </div>
+      </SubSection>
 
-      <div className="mt-16">
-        <p className="eyebrow mb-5">Toolkit</p>
-        <div className="grid gap-3 sm:grid-cols-2">
+      <SubSection title="Toolkit">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {toolkit.map((group) => (
             <div key={group.area} className="spotlight rounded-2xl border border-border bg-card p-6">
               <h3 className="flex items-center gap-2.5 text-sm font-semibold">
@@ -130,7 +129,7 @@ export function Experience() {
             </div>
           ))}
         </div>
-      </div>
+      </SubSection>
     </Section>
   )
 }

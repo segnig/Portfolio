@@ -1,38 +1,59 @@
 import type { ReactNode } from "react"
 import { Reveal } from "@/components/site/reveal"
 
-type SectionProps = {
-  id: string
+type SectionHeaderProps = {
   index: string
   label: string
   title: ReactNode
   intro?: ReactNode
-  children: ReactNode
-  className?: string
 }
 
-/** Numbered editorial section: a label column on the left, content on the right. */
-export function Section({ id, index, label, title, intro, children, className = "" }: SectionProps) {
+type SectionProps = SectionHeaderProps & {
+  id: string
+  /** "tint" sets the section on a slightly darker band, so neighbours read as separate blocks. */
+  tone?: "plain" | "tint"
+  children: ReactNode
+}
+
+/** Centered section heading: numbered pill, title and optional intro. */
+export function SectionHeader({ index, label, title, intro }: SectionHeaderProps) {
   return (
-    <section id={id} className={`border-t border-border ${className}`}>
+    <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
+      <p className="eyebrow rounded-full border border-border bg-card px-4 py-1.5">
+        <span className="text-primary">{index}</span>
+        <span className="mx-2">/</span>
+        {label}
+      </p>
+      <h2 className="mt-6 font-serif text-4xl leading-[1.08] font-light tracking-tight text-balance md:text-6xl">{title}</h2>
+      {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground text-balance">{intro}</p>}
+    </header>
+  )
+}
+
+/** Full-width section: centered heading with the content below it. */
+export function Section({ id, tone = "plain", children, ...header }: SectionProps) {
+  return (
+    <section id={id} className={tone === "tint" ? "border-y border-border bg-secondary/60" : ""}>
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-3">
-            <p className="eyebrow lg:sticky lg:top-24">
-              <span className="text-primary">{index}</span>
-              <span className="mx-2">/</span>
-              {label}
-            </p>
-          </div>
-          <div className="lg:col-span-9">
-            <Reveal>
-              <h2 className="font-serif text-4xl leading-[1.08] font-light tracking-tight text-balance md:text-5xl">{title}</h2>
-              {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty">{intro}</p>}
-            </Reveal>
-            <div className="mt-12 md:mt-16">{children}</div>
-          </div>
-        </div>
+        <Reveal>
+          <SectionHeader {...header} />
+        </Reveal>
+        <div className="mt-12 md:mt-16">{children}</div>
       </div>
     </section>
+  )
+}
+
+/** A titled group inside a section, its label centered between two hairlines. */
+export function SubSection({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <div className="mt-20 md:mt-24">
+      <div className="mb-8 flex items-center gap-5">
+        <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
+        <p className="eyebrow text-center">{title}</p>
+        <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />
+      </div>
+      {children}
+    </div>
   )
 }

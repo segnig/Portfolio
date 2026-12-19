@@ -1,7 +1,7 @@
 import { ArrowUpRight, BarChart3, Code2, Globe2, Trophy } from "lucide-react"
 import { achievements, certificates } from "@/data/achievements"
 import { CODEFORCES_HANDLE, LEETCODE_HANDLE, getCodeforcesStats, getLeetCodeStats } from "@/lib/coding-stats"
-import { Section } from "@/components/site/section"
+import { Section, SubSection } from "@/components/site/section"
 import { Reveal } from "@/components/site/reveal"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
@@ -120,9 +120,8 @@ export async function Recognition() {
       </div>
 
       {/* Competitive programming */}
-      <div className="mt-20">
-        <p className="eyebrow mb-6">Competitive programming · updated daily</p>
-        <div className="grid gap-6 md:grid-cols-2">
+      <SubSection title="Competitive programming · updated daily">
+        <div className="grid gap-4 md:grid-cols-2">
           <Reveal className="spotlight rounded-2xl border border-border bg-card p-6 transition-transform duration-300 hover:-translate-y-1 md:p-8">
             <div className="flex items-baseline justify-between">
               <h3 className="font-serif text-3xl">LeetCode</h3>
@@ -169,19 +168,18 @@ export async function Recognition() {
             </p>
           </Reveal>
         </div>
-      </div>
+      </SubSection>
 
       {/* Certifications */}
-      <div className="mt-20">
-        <p className="eyebrow mb-4">Certifications</p>
-        <ul className="grid border-t border-border md:grid-cols-2 md:gap-x-10">
+      <SubSection title="Certifications">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {certs.map((c) => (
-            <li key={c.id} className="border-b border-border">
+            <li key={c.id}>
               <a
                 href={c.credentialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start justify-between gap-4 py-5"
+                className="spotlight group flex h-full items-start justify-between gap-4 rounded-2xl border border-border bg-card p-5 transition-transform duration-300 hover:-translate-y-1"
               >
                 <span>
                   <span className="block font-medium leading-snug transition-colors group-hover:text-primary">{c.title}</span>
@@ -194,7 +192,7 @@ export async function Recognition() {
             </li>
           ))}
         </ul>
-      </div>
+      </SubSection>
     </Section>
   )
 }

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react"
 import { ArrowUpRight, Check, Copy } from "lucide-react"
 import { EmailService } from "@/lib/email-service"
+import { SectionHeader } from "@/components/site/section"
 import { EMAIL, socials } from "@/data/socials"
 
 type Field = "name" | "email" | "subject" | "message"
@@ -76,92 +77,86 @@ export function Contact() {
         <div className="aurora aurora-c -right-32 bottom-0 h-[30rem] w-[30rem] bg-[var(--grad-3)] !opacity-[0.14]" />
       </div>
       <div className="relative mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-3">
-            <p className="eyebrow">
-              <span className="text-primary">06</span>
-              <span className="mx-2">/</span>
-              Contact
-            </p>
-          </div>
-
-          <div className="lg:col-span-9">
-            <h2 className="font-serif text-4xl leading-[1.05] font-light tracking-tight text-balance md:text-6xl">
+        <SectionHeader
+          index="06"
+          label="Contact"
+          title={
+            <>
               Have a role or a project in mind? <em className="text-gradient">Let&apos;s talk.</em>
-            </h2>
+            </>
+          }
+        />
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <a href={`mailto:${EMAIL}`} className="link-underline text-xl font-medium tracking-tight md:text-2xl">
-                {EMAIL}
-              </a>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
+          <a href={`mailto:${EMAIL}`} className="link-underline text-xl font-medium tracking-tight md:text-2xl">
+            {EMAIL}
+          </a>
+          <button
+            type="button"
+            onClick={copyEmail}
+            className="inline-flex items-center gap-1.5 rounded-full border border-input px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-muted-foreground hover:text-foreground"
+          >
+            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+            {copied ? "Copied" : "Copy"}
+          </button>
+        </div>
+
+        <div className="mx-auto mt-12 grid max-w-5xl gap-4 md:mt-16 lg:grid-cols-12">
+          <form onSubmit={onSubmit} noValidate className="space-y-8 rounded-3xl border border-border bg-background/50 p-6 md:p-10 lg:col-span-8">
+            {/* Honeypot field, hidden from people; bots tend to fill it in */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+              <label>
+                Website
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+              </label>
+            </div>
+
+            <div className="grid gap-8 sm:grid-cols-2">
+              <Input field="name" label="Name" autoComplete="name" form={form} errors={errors} update={update} />
+              <Input field="email" label="Email" type="email" autoComplete="email" form={form} errors={errors} update={update} />
+            </div>
+            <Input field="subject" label="Subject" form={form} errors={errors} update={update} />
+            <Input field="message" label="Message" multiline form={form} errors={errors} update={update} />
+
+            <div className="flex flex-wrap items-center gap-6">
               <button
-                type="button"
-                onClick={copyEmail}
-                className="inline-flex items-center gap-1.5 rounded-full border border-input px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-muted-foreground hover:text-foreground"
+                type="submit"
+                disabled={status.kind === "sending"}
+                className="bg-gradient-brand inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-900/30 transition-transform hover:-translate-y-0.5 disabled:opacity-60"
               >
-                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                {copied ? "Copied" : "Copy"}
+                {status.kind === "sending" ? "Sending…" : "Send message"}
+                {status.kind !== "sending" && <span aria-hidden>→</span>}
               </button>
+              <p
+                role="status"
+                aria-live="polite"
+                className={`text-sm ${status.kind === "error" ? "text-red-300" : status.kind === "success" ? "text-emerald-300" : "text-muted-foreground"}`}
+              >
+                {status.message}
+              </p>
             </div>
+          </form>
 
-            <div className="mt-16 grid gap-14 md:grid-cols-12">
-              <form onSubmit={onSubmit} noValidate className="space-y-8 md:col-span-8">
-                {/* Honeypot field, hidden from people; bots tend to fill it in */}
-                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-                  <label>
-                    Website
-                    <input type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
-                  </label>
-                </div>
-
-                <div className="grid gap-8 sm:grid-cols-2">
-                  <Input field="name" label="Name" autoComplete="name" form={form} errors={errors} update={update} />
-                  <Input field="email" label="Email" type="email" autoComplete="email" form={form} errors={errors} update={update} />
-                </div>
-                <Input field="subject" label="Subject" form={form} errors={errors} update={update} />
-                <Input field="message" label="Message" multiline form={form} errors={errors} update={update} />
-
-                <div className="flex flex-wrap items-center gap-6">
-                  <button
-                    type="submit"
-                    disabled={status.kind === "sending"}
-                    className="bg-gradient-brand inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-900/30 transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+          <div className="rounded-3xl border border-border bg-background/50 p-6 md:p-8 lg:col-span-4">
+            <p className="eyebrow mb-4">Elsewhere</p>
+            <ul className="divide-y divide-border">
+              {socials.map((s) => (
+                <li key={s.name}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between py-3 text-sm"
                   >
-                    {status.kind === "sending" ? "Sending…" : "Send message"}
-                    {status.kind !== "sending" && <span aria-hidden>→</span>}
-                  </button>
-                  <p
-                    role="status"
-                    aria-live="polite"
-                    className={`text-sm ${status.kind === "error" ? "text-red-300" : status.kind === "success" ? "text-emerald-300" : "text-muted-foreground"}`}
-                  >
-                    {status.message}
-                  </p>
-                </div>
-              </form>
-
-              <div className="md:col-span-4">
-                <p className="eyebrow mb-4">Elsewhere</p>
-                <ul className="border-t border-border">
-                  {socials.map((s) => (
-                    <li key={s.name} className="border-b border-border">
-                      <a
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex items-center justify-between py-3 text-sm"
-                      >
-                        <span>{s.name}</span>
-                        <span className="flex items-center gap-1 font-mono text-xs text-muted-foreground group-hover:text-primary">
-                          {s.handle}
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+                    <span>{s.name}</span>
+                    <span className="flex items-center gap-1 font-mono text-xs text-muted-foreground group-hover:text-primary">
+                      {s.handle}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
 import { projects } from "@/data/projects"
-import { Section } from "@/components/site/section"
+import { Section, SubSection } from "@/components/site/section"
 import { Reveal } from "@/components/site/reveal"
 import { CaseStudyDialog, type CaseStudy } from "@/components/site/case-study-dialog"
 import { Tilt } from "@/components/site/tilt"
@@ -132,8 +132,7 @@ export function Work() {
         })}
       </div>
 
-      <div className="mt-24">
-        <p className="eyebrow mb-5">More projects · data &amp; machine learning</p>
+      <SubSection title="More projects · data &amp; machine learning">
         <ul className="grid gap-4 md:grid-cols-2">
           {more.map((p, i) => {
             const study = toCaseStudy(p)
@@ -166,7 +165,7 @@ export function Work() {
             )
           })}
         </ul>
-      </div>
+      </SubSection>
     </Section>
   )
 }
@@ -200,12 +199,12 @@ function Cover({ study }: { study: CaseStudy }) {
           className="aspect-[16/10] w-full object-cover object-top"
         />
       ) : (
-        <div className="relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-card p-5 sm:p-8 md:p-10">
+        <div className="relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-card p-5 sm:p-8 md:p-5 lg:p-10">
           <div aria-hidden className="dot-grid absolute inset-0 opacity-70" />
-          <p className="eyebrow relative hidden sm:block">{study.roles.map((r) => r.role).join(" · ")}</p>
+          <p className="eyebrow relative hidden sm:block md:hidden lg:block">{study.roles.map((r) => r.role).join(" · ")}</p>
           <div className="relative mt-auto">
-            <p className="text-gradient pb-2 font-serif text-4xl leading-tight italic sm:text-5xl md:text-7xl">{study.title}</p>
-            <p className="mt-3 max-w-md font-mono text-[11px] leading-relaxed text-muted-foreground sm:mt-4 sm:text-xs">{study.tech.slice(0, 8).join(" · ")}</p>
+            <p className="text-gradient pb-2 font-serif text-4xl leading-tight italic sm:text-5xl md:text-4xl lg:text-7xl">{study.title}</p>
+            <p className="mt-3 max-w-md font-mono text-[11px] leading-relaxed text-muted-foreground sm:mt-4 sm:text-xs md:mt-1 lg:mt-4">{study.tech.slice(0, 8).join(" · ")}</p>
           </div>
         </div>
       )}
